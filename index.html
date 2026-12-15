@@ -73,8 +73,11 @@ section{padding:72px 0}.eb{display:flex;align-items:center;gap:12px;font:600 12p
 .more{margin-top:28px;text-align:center}
 .fb{display:grid;grid-template-columns:1fr 520px;gap:44px;align-items:center}@media(max-width:900px){.fb{grid-template-columns:1fr}}
 .live{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#7ee0a5;margin-bottom:14px}.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#34d27b;box-shadow:0 0 0 0 rgba(52,210,123,.6);animation:pu 1.8s infinite}@keyframes pu{to{box-shadow:0 0 0 10px rgba(52,210,123,0)}}
-.fbx{position:relative;min-height:300px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;text-align:center}
-.fbx .fall{padding:30px;color:var(--mu);font-size:14px}.fbx iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.fbx{min-height:300px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,rgba(24,55,103,.45),rgba(10,15,27,.96));display:grid;place-items:center;padding:30px}
+.fbcard{display:flex;align-items:center;gap:22px;width:100%;max-width:460px}
+.fbmark{width:66px;height:66px;flex:none;border-radius:18px;display:grid;place-items:center;background:#1877f2;color:#fff;font:700 58px/1 Arial,sans-serif;padding-top:10px}
+.fbcopy{min-width:0}.fbeyebrow{font-size:10px;letter-spacing:.16em;color:var(--lb);font-weight:700}.fbcopy h3{font:700 27px Rajdhani,sans-serif;color:var(--w);margin:7px 0}.fbcopy p{font-size:13px;line-height:1.6;color:var(--mu);margin:0 0 13px}.fbcopy a{font-size:13px;color:var(--ice);font-weight:700;text-decoration:none}.fbcopy a:hover{text-decoration:underline}
+@media(max-width:560px){.fbx{padding:22px}.fbcard{align-items:flex-start;gap:15px}.fbmark{width:52px;height:52px;font-size:46px;border-radius:14px}.fbcopy h3{font-size:23px}}
 /* team timeline */
 .ph0{padding:60px 0 0}.tl{position:relative}.tl:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--line) 6%,var(--line) 94%,transparent)}
 .lr{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;padding:42px 0}
@@ -111,8 +114,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 50px;text-align:center;co
 <section style="padding-top:20px"><div class="wrap"><div class="eb rv">Recent events</div><h2 class="st rv">Latest from the stage</h2><p class="lede rv">A look at our two most recent events.</p>
 <div class="two" id="recent"></div><div class="more rv"><a class="btn magnet" href="#events">View all events →</a></div></div></section>
 
-<section style="padding-top:20px"><div class="wrap fb"><div><div class="live rv">Live from Facebook</div><h2 class="st rv">What's going on</h2><p class="lede rv" style="margin-bottom:24px">New posts from our Facebook page appear here automatically — announcements, match days and event updates.</p><a class="btn p magnet rv" href="https://www.facebook.com/ryuseitridents" target="_blank" rel="noopener">Open our Facebook page →</a></div>
-<div class="fbx rv" id="fbx"><div class="fall">Our latest posts live on Facebook.<br><a href="https://www.facebook.com/ryuseitridents" target="_blank" rel="noopener" style="color:var(--lb)">facebook.com/ryuseitridents</a></div></div></div></section>
+<section style="padding-top:20px"><div class="wrap fb"><div><div class="live rv">RYUSEI TRIDENTS ON FACEBOOK</div><h2 class="st rv">Stay in the loop</h2><p class="lede rv" style="margin-bottom:24px">Follow our Facebook page for roster announcements, match days, tournament updates and highlights from the community.</p><a class="btn p magnet rv" href="https://www.facebook.com/ryuseitridents" target="_blank" rel="noopener">Follow us on Facebook →</a></div>
+<div class="fbx rv"><div class="fbcard"><div class="fbmark" aria-hidden="true">f</div><div class="fbcopy"><div class="fbeyebrow">OFFICIAL FACEBOOK PAGE</div><h3>Ryusei Tridents</h3><p>Announcements · Match days · Events · Highlights</p><a href="https://www.facebook.com/ryuseitridents" target="_blank" rel="noopener">Visit facebook.com/ryuseitridents ↗</a></div></div></div></div></section>
 </main>
 
 <main class="pg" id="p-team"><div class="wrap ph0"><div class="eb">The crew</div><h1 class="st">Advisors &amp; management</h1><p class="lede">The people behind the roster, the broadcasts and the events. Scroll to meet them.</p></div>
@@ -153,8 +156,8 @@ $("[data-c]").forEach(function(el){var o={v:0},n=+el.dataset.c;anime({targets:o,
 // scroll reveal (staggered)
 var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add("in");io.unobserve(el)}})},{threshold:.15,rootMargin:"0px 0px -40px 0px"});
 function route(){var h=(location.hash||"#home").slice(1);if(!document.getElementById("p-"+h))h="home";$(".pg").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});$(".nl a").forEach(function(a){a.classList.toggle("on",a.dataset.r===h)});scrollTo(0,0);
-$("#p-"+h+" .rv").forEach(function(el,i){el.style.transitionDelay=(el.closest(".lr")?0:Math.min(i,4)*70)+"ms";io.observe(el)});if(h==="home"){heroAnim();fbLoad()}}
-var fbDone=0;function fbLoad(){if(fbDone)return;fbDone=1;if(/claude|anthropic/i.test(location.hostname))return;var f=document.createElement("iframe");f.title="Ryusei Tridents on Facebook";f.loading="lazy";f.allow="encrypted-media";f.src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fryuseitridents&tabs=timeline&width=500&height=600&small_header=true&adapt_container_width=true&hide_cover=true&show_facepile=false";document.getElementById("fbx").style.height="600px";document.getElementById("fbx").appendChild(f)}
+$("#p-"+h+" .rv").forEach(function(el,i){el.style.transitionDelay=(el.closest(".lr")?0:Math.min(i,4)*70)+"ms";io.observe(el)});if(h==="home"){heroAnim()}}
+
 addEventListener("hashchange",route);route();
 </script>
 </body>
