@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<meta name="robots" content="index, follow">
+<meta name="keywords" content="Ryusei Tridents, Ryusei Tridents Valorant, Ryusei Tridents Bangladesh, RUT esports, Bangladesh Valorant esports, Valorant tournament management Bangladesh, Dhaka esports">
+<link rel="canonical" href="https://ryuseitridents-virid.vercel.app/">
 <title>Ryusei Tridents — Valorant Esports &amp; Event Management, Bangladesh</title>
 <meta name="claude:search" content="Official website of Ryusei Tridents (RUT), a Bangladeshi Valorant esports organization and tournament management crew. Pages for the team and advisors, managed events with photos, a live Facebook feed, and contact. Dark navy and blue esports look with animated effects.">
 <meta name="description" content="Ryusei Tridents: Valorant esports organization and school/college tournament management in Bangladesh.">
@@ -133,7 +137,38 @@ footer{border-top:1px solid var(--line);padding:34px 0 50px;text-align:center;co
 .lb-close{position:fixed;top:18px;right:18px;background:rgba(13,20,36,.85);border:1px solid var(--line);color:var(--w);width:40px;height:40px;border-radius:10px;font-size:22px;cursor:pointer;display:grid;place-items:center;z-index:1102}
 .lb-close:hover{background:rgba(74,127,214,.28);border-color:var(--blue)}
 .lb-count{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.12em;color:var(--ice);background:rgba(13,20,36,.85);border:1px solid var(--line);padding:6px 14px;border-radius:999px;z-index:1102}
+
+.pg.on{animation:pgIn .32s cubic-bezier(.16,1,.3,1)}@keyframes pgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ev{transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s}.ev:hover{transform:translateY(-3px)}
+.ev-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.ev-ft .dt{margin-top:0}
+.ev-cue{font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--lb);opacity:.82;transition:opacity .2s,transform .2s;white-space:nowrap}
+.ev:hover .ev-cue{opacity:1;transform:translateX(2px)}
+.evm{scrollbar-width:thin;scrollbar-color:var(--deep) transparent}
+.evm::-webkit-scrollbar{width:7px}.evm::-webkit-scrollbar-track{background:transparent}.evm::-webkit-scrollbar-thumb{background:var(--deep);border-radius:999px}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  "name": "Ryusei Tridents",
+  "alternateName": "RUT",
+  "sport": "Valorant",
+  "url": "https://ryuseitridents-virid.vercel.app/",
+  "logo": "https://ryuseitridents-virid.vercel.app/assets/crest.png",
+  "email": "ryuseitridents@gmail.com",
+  "description": "A Bangladeshi Valorant esports organization competing on the South Asia regional stage and operating school, college, and university Valorant tournaments.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dhaka",
+    "addressCountry": "BD"
+  },
+  "sameAs": [
+    "https://www.facebook.com/ryuseitridents",
+    "https://discord.gg/UChSuPkyZR"
+  ]
+}
+</script>
 </head>
 <body>
 <div class="bg"><i></i><i></i><i></i></div>
@@ -206,7 +241,7 @@ var EV_EXTRA={
   10:["/assets/events/iut-1.jpg","/assets/events/iut-2.jpg","/assets/events/iut-3.jpg","/assets/events/iut-4.jpg"],
   12:["/assets/events/jtc2-1.jpg","/assets/events/jtc2-2.jpg","/assets/events/jtc2-3.jpg","/assets/events/jtc2-4.jpg","/assets/events/jtc2-5.jpg"]
 };
-function evCard(e){var idx=EV.indexOf(e),d=e[1]?'<span class="dt">'+e[1]+'</span>':'<span class="dt t">Date TBA</span>';return'<div class="spot ev rv" data-ev="'+idx+'" role="button" tabindex="0"><div class="ph">'+(e[2]?'<img loading="lazy" src="'+e[2]+'" alt="'+e[0]+'">':'Photo coming soon')+'</div><div class="bd"><div class="en">'+e[0]+'</div>'+d+'</div></div>'}
+function evCard(e){var idx=EV.indexOf(e),d=e[1]?'<span class="dt">'+e[1]+'</span>':'<span class="dt t">Date TBA</span>',n=(e[2]?1:0)+(Array.isArray(EV_EXTRA[idx])?EV_EXTRA[idx].length:0),cue=n>1?n+' photos · View →':'View details →';return'<div class="spot ev rv" data-ev="'+idx+'" role="button" tabindex="0"><div class="ph">'+(e[2]?'<img loading="lazy" src="'+e[2]+'" alt="'+e[0]+'">':'Photo coming soon')+'</div><div class="bd"><div class="en">'+e[0]+'</div><div class="ev-ft">'+d+'<span class="ev-cue">'+cue+'</span></div></div></div>'}
 document.getElementById("recent").innerHTML=[EV[12],EV[10]].map(evCard).join("");
 document.getElementById("eg").innerHTML=EV.map(evCard).join("");
 function tl(id,arr){document.getElementById(id).innerHTML=arr.map(function(m){return'<div class="lr rv'+(m[4]?" big":"")+'"><div class="spot lc"><div class="ft"><img src="'+m[3]+'" alt="'+m[0]+'"></div><div class="in2"><div class="pn">'+m[0]+'</div><div class="pa">"'+m[1]+'"</div><div class="pr">'+m[2]+'</div></div></div><div class="nd"><img src="'+m[3]+'" alt=""></div><div></div></div>'}).join("")}
