@@ -14,7 +14,7 @@ if not PAGE_ID or not ACCESS_TOKEN:
     raise SystemExit("Missing FB_PAGE_ID or FB_PAGE_ACCESS_TOKEN repository secrets.")
 
 fields = "id,message,created_time,permalink_url,full_picture,attachments{media_type,media,url,subattachments}"
-query = urlencode({"fields": fields, "limit": 6, "access_token": ACCESS_TOKEN})
+query = urlencode({"fields": fields, "limit": 2, "access_token": ACCESS_TOKEN})
 endpoint = f"https://graph.facebook.com/v27.0/{PAGE_ID}/posts?{query}"
 request = Request(endpoint, headers={"User-Agent": "RyuseiTridentsWebsiteFeed/1.0"})
 
