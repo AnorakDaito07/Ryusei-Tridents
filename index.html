@@ -166,15 +166,23 @@ var EV_DESC=[
   "Operated the Valorant tournament for IUB NCEC '23 — managing multi-day brackets, server administration, and competitive matchday flow.",
   "Returned to run the Valorant competition for IUB NCEC '24 — handling end-to-end tournament logistics, brackets, and live match operations.",
   "Managed Season 2 of IUB Gaming Fest's Valorant tournament — coordinating two days of brackets, live lobbies, casting, and on-site operations.",
-  "Operated Season 3 of IUB Gaming Fest — running Valorant brackets, match scheduling, and broadcast/event support for the IUB gaming community.",
-  "Organized and ran Season 1 of the Valorant Grind League — managing league scheduling, bracket progression, server hosting, and casting.",
-  "Managed the YUNet Inter University Valorant Tournament — handling inter-university team coordination, brackets, servers, and match operations.",
+  "Ryusei Tridents Karigami secured back-to-back victories (13-3 | 13-7) from Haven to Lotus to march into the Semi-Finals of IUB Gaming Fest Season 3 (MVP: EXZAN; squad: Risay, DrClone, Ishura, Cold & Forgotten).",
+  "Organized and operated Valorant Grind League (VGL) Season 1, powered by Tech Diversity Ltd — featuring League 1 & League 2 divisions, Player of the Week/Tournament spotlights, sponsor giveaways, and EVE | Cracked claiming the League 2 Championship.",
+  "Official Broadcast Partner for the YUNet Bangladesh Gaming & Esports Summit 2025 — with Founder & CEO BlazedHarpoon receiving the Broadcast Partner award alongside Chocosiuu and Anorak.",
   "Ran Season 1 of the JTC Showdown Cup — overseeing Valorant brackets, match lobbies, casting, and full tournament operations.",
-  "Partnered to manage Valorant tournament operations for Hero Gaming — handling brackets, server management, and matchday coordination.",
-  "Operated the national Valorant tournament at IUT Techathon Nationals & Rover Summit — managing brackets, servers, live casting, and two days of on-site operations.",
+  "Competed and partnered at Hero Gaming Cafe's LAN tournament, backing Mystic Crisis on their first LAN run.",
+  "Official VALORANT Event Co-Partner for Techathon Nationals & Rover Summit 2026 (10–11 July 2026 at IUT Campus, BDT 50,000+ prize pool, powered by Star Tech Ltd.) — operated by Anorak, BlazedHarpoon, Chocosiuu, and Ishmam.",
   "Managed Valorant tournament operations for HGC — handling brackets, server setup, and match scheduling.",
-  "Operated Season 2 of the JTC Showdown Cup across three days of competition — managing brackets, live casting, server administration, and matchday operations."
+  "Hosted the VALORANT segment of the 2nd JTC Showdown Cup (Oct 1–3 at St. Joseph Higher Secondary School) with Josephite Tech Club — and fought through the lower bracket to finish Runners-Up in the Grand Finals."
 ];
+var EV_EXTRA={
+  5:["/assets/events/iub-s3-1.jpg"],
+  6:["/assets/events/vgl-1.jpg","/assets/events/vgl-2.jpg","/assets/events/vgl-3.jpg","/assets/events/vgl-4.jpg","/assets/events/vgl-5.jpg"],
+  7:["/assets/events/yunet-1.jpg"],
+  9:["/assets/events/hero-1.jpg","/assets/events/hero-2.jpg","/assets/events/hero-3.jpg"],
+  10:["/assets/events/iut-1.jpg","/assets/events/iut-2.jpg","/assets/events/iut-3.jpg","/assets/events/iut-4.jpg"],
+  12:["/assets/events/jtc2-1.jpg","/assets/events/jtc2-2.jpg","/assets/events/jtc2-3.jpg","/assets/events/jtc2-4.jpg","/assets/events/jtc2-5.jpg"]
+};
 function evCard(e){var idx=EV.indexOf(e),d=e[1]?'<span class="dt">'+e[1]+'</span>':'<span class="dt t">Date TBA</span>';return'<div class="spot ev rv" data-ev="'+idx+'" role="button" tabindex="0"><div class="ph">'+(e[2]?'<img loading="lazy" src="'+e[2]+'" alt="'+e[0]+'">':'Photo coming soon')+'</div><div class="bd"><div class="en">'+e[0]+'</div>'+d+'</div></div>'}
 document.getElementById("recent").innerHTML=[EV[12],EV[10]].map(evCard).join("");
 document.getElementById("eg").innerHTML=EV.map(evCard).join("");
@@ -207,7 +215,7 @@ addEventListener("hashchange",route);route();
     gal.innerHTML="";gal.className="evm-gal";
     var imgs=[];
     if(e[2])imgs.push(e[2]);
-    if(Array.isArray(e[4]))e[4].forEach(function(u){if(u)imgs.push(u)});
+    if(Array.isArray(EV_EXTRA[idx]))EV_EXTRA[idx].forEach(function(u){if(u)imgs.push(u)});
     if(imgs.length>1)gal.classList.add("multi");
     imgs.forEach(function(src){var im=document.createElement("img");im.src=src;im.alt=e[0];gal.appendChild(im)});
     gal.style.display=imgs.length?"grid":"none";
